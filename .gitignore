@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# Generated at build time by `npm run sync` / `npm run icon` from the
+# OneDrive source-of-truth — never hand-edited, so not worth tracking.
+app/
+build/

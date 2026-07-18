@@ -1,0 +1,54 @@
+{
+  "name": "clkedge",
+  "productName": "CLKEdge",
+  "version": "1.0.0",
+  "description": "CLKEdge — paper-trading dashboard for forex, crypto, and prediction markets",
+  "main": "electron-main.js",
+  "author": "CLKEdge",
+  "license": "UNLICENSED",
+  "scripts": {
+    "sync": "node scripts/copy-src.js",
+    "icon": "node scripts/make-icon.js",
+    "test": "node tests/run-all.js",
+    "start": "npm run sync && electron .",
+    "dist": "npm test && npm run sync && npm run icon && electron-builder --win --publish never",
+    "release": "npm test && npm run sync && npm run icon && electron-builder --win --publish always"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.clkedge.app",
+    "productName": "CLKEdge",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron-main.js",
+      "preload.js",
+      "app/**/*",
+      "build/icon.ico"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "CLKEdge-Setup-${version}.${ext}",
+      "shortcutName": "CLKEdge"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "CLKEdge",
+      "repo": "clkedge"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9"
+  }
+}
